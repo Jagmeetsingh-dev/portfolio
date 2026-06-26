@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
-import { Send, CheckCircle2, ArrowUpRight } from 'lucide-react'
+import { Send, CheckCircle2, AlertCircle, ArrowUpRight } from 'lucide-react'
 import { personal } from '../data/portfolio'
 import SectionHeading from './SectionHeading'
 import { fadeUp, stagger, viewport } from './motion'
+import { submitToWebezio } from '../lib/webezio'
 
 const channels = [
   { label: 'Email', value: personal.email, href: `mailto:${personal.email}` },
@@ -14,16 +15,29 @@ const channels = [
 
 export default function Contact() {
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [form, setForm] = useState({ name: '', email: '', message: '' })
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    // Front-end only demo: in production wire to an email service / API route.
-    setSent(true)
-    setTimeout(() => {
-      setSent(false)
+    setSending(true)
+    setError(null)
+    try {
+      // Submissions land in the Webezio Labs inbox and create a CRM contact.
+      await submitToWebezio('contact', { ...form })
+      setSent(true)
       setForm({ name: '', email: '', message: '' })
-    }, 4000)
+      setTimeout(() => setSent(false), 4000)
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Something went wrong — please try again.',
+      )
+    } finally {
+      setSending(false)
+    }
   }
 
   const inputClass =
@@ -128,13 +142,18 @@ export default function Contact() {
             </div>
             <button
               type="submit"
-              disabled={sent}
-              className="b-btn-solid mt-7 w-full disabled:cursor-not-allowed"
+              disabled={sent || sending}
+              className="b-btn-solid mt-7 w-full disabled:cursor-not-allowed disabled:opacity-70"
             >
               {sent ? (
                 <>
                   <CheckCircle2 size={16} />
                   Message Sent
+                </>
+              ) : sending ? (
+                <>
+                  <Send size={16} />
+                  Sending…
                 </>
               ) : (
                 <>
@@ -143,6 +162,15 @@ export default function Contact() {
                 </>
               )}
             </button>
+            {error && (
+              <p
+                role="alert"
+                className="mt-4 flex items-center gap-2 text-sm text-red-400"
+              >
+                <AlertCircle size={15} />
+                {error}
+              </p>
+            )}
           </motion.form>
         </div>
       </div>
