@@ -4,7 +4,6 @@ import { personal, navItems } from '../data/portfolio'
 const socials = [
   { href: personal.socials.github, label: 'GitHub' },
   { href: personal.socials.linkedin, label: 'LinkedIn' },
-  { href: personal.socials.twitter, label: 'Twitter' },
   { href: `mailto:${personal.email}`, label: 'Email' },
 ]
 

@@ -5,12 +5,11 @@ export const personal = {
     'Building SaaS Platforms, AI-Powered Applications, Business Automation Systems, and Enterprise Software.',
   about:
     'I am a Full-Stack Software Engineer with a strong passion for solving real-world business problems through software. I specialize in building scalable SaaS platforms, CRM systems, business automation tools, AI-powered applications, and enterprise dashboards. My focus is on creating reliable, maintainable, and user-friendly software solutions that deliver measurable business value.',
-  email: 'jagmeet.singh@example.com',
+  email: 'meetpanesar123@gmail.com',
   location: 'Available Worldwide · Remote',
   socials: {
-    github: 'https://github.com/jagmeetsingh',
-    linkedin: 'https://www.linkedin.com/in/jagmeetsingh',
-    twitter: 'https://twitter.com/jagmeetsingh',
+    github: 'https://github.com/Jagmeetsingh-dev',
+    linkedin: 'https://www.linkedin.com/in/jagmeet-singh-1218ab416/',
   },
 }
 
@@ -119,7 +118,7 @@ export const projects: Project[] = [
     tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'OpenAI'],
     featured: true,
     accent: '#3b82f6',
-    demo: '#',
+    demo: 'https://ai-crm-site.vercel.app/',
     github: '#',
     image: '/projects/ai-crm.png',
     video: '/projects/ai-crm.mp4',
@@ -139,7 +138,7 @@ export const projects: Project[] = [
     tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma'],
     featured: true,
     accent: '#10b981',
-    demo: '#',
+    demo: 'https://multi-tenant-saa-s-site.vercel.app/',
     github: '#',
     image: '/projects/teamflow.png',
     video: '/projects/teamflow.mp4',
@@ -179,7 +178,7 @@ export const projects: Project[] = [
     tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma'],
     featured: false,
     accent: '#f59e0b',
-    demo: '#',
+    demo: 'https://internal-operations-dashboard-site.vercel.app/',
     github: '#',
     image: '/projects/factoryflow.png',
     video: '/projects/factoryflow.mp4',

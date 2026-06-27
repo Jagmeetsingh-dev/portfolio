@@ -8,9 +8,8 @@ import { submitToWebezio } from '../lib/webezio'
 
 const channels = [
   { label: 'Email', value: personal.email, href: `mailto:${personal.email}` },
-  { label: 'LinkedIn', value: '/in/jagmeetsingh', href: personal.socials.linkedin },
-  { label: 'GitHub', value: '@jagmeetsingh', href: personal.socials.github },
-  { label: 'Twitter / X', value: '@jagmeetsingh', href: personal.socials.twitter },
+  { label: 'GitHub', value: '@Jagmeetsingh-dev', href: personal.socials.github },
+  { label: 'LinkedIn', value: '/in/jagmeet-singh', href: personal.socials.linkedin },
 ]
 
 export default function Contact() {
