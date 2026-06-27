@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ExternalLink, Github } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import { projects, type Project } from '../data/portfolio'
 import SectionHeading from './SectionHeading'
 import { fadeUp, stagger, viewport } from './motion'
@@ -78,10 +78,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <a href={project.demo} target="_blank" rel="noreferrer noopener" className="b-btn-solid">
             <ExternalLink size={15} />
             Live Demo
-          </a>
-          <a href={project.github} target="_blank" rel="noreferrer noopener" className="b-btn">
-            <Github size={15} />
-            Code
           </a>
         </div>
       </div>
